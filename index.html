@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mover IQ damages challenge</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A one-page brief and answer sheet for managers proposing how damages should tie to one mover and count in a points-based performance score. Managers read the problem and the limits, type answers to a set of questions plus open feedback, and export a PDF to send in. The page owner can switch to an edit mode to change any section. Looks like a printed worksheet with an orange header band and a progress rail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work: a brief from the regional manager, then a form to fill
+   IDEA the paper job worksheet a crew lead fills out, numbered boxes, a header band
+   PICTURE the answer sheet itself, with a progress rail of numbered boxes that fill as you answer
+   COLOUR Einstein orange header band, white sheet, near-black ink, deep orange accent
+   TYPE Roboto Condensed for titles and numbers, Roboto for text
+   LAYOUT laptop: header band with title left, progress rail right; brief in two columns; questions one calm column. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1916,#f2eee9);--soft:light-dark(#5c5650,#b5aea6);--line:light-dark(#e2ddd7,#37322d);--panel:light-dark(#faf7f3,#1d1a17);--or:#f26b21;--ordk:light-dark(#c4500f,#ff8a47);--band:light-dark(#f26b21,#b84a0c);--ok:light-dark(#1f7a3d,#5fcf85);--edit:light-dark(#fff4ec,#2a1d14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed",Roboto,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) 0 28px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.due{margin:10px 0 0;font-size:17px}
+.due b{white-space:nowrap}
+.rail{background:rgba(0,0,0,.16);border-radius:10px;padding:14px}
+.rail p{margin:0 0 8px;font-size:14px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.boxes a{display:grid;place-items:center;height:36px;border:2px solid rgba(255,255,255,.75);border-radius:6px;color:#fff;text-decoration:none;font:700 15px "Roboto Condensed",sans-serif}
+.boxes a.done{background:#fff;color:#b84a0c;border-color:#fff}
+.who{display:grid;grid-template-columns:minmax(0,22em);gap:12px;margin-top:22px}
+.who label{font-size:14px;font-weight:500}
+.who input,.who select{display:block;width:100%;margin-top:4px;font:16px Roboto,sans-serif;padding:10px 12px;border-radius:6px;border:0;background:#fff;color:#1b1916;min-height:44px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:30px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols p,.prose p{margin:0 0 12px}
+.prose{columns:2 320px;column-gap:28px}
+.prose p{break-inside:avoid}
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:8px}
+.limit{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.limit h3{font-size:18px;margin-bottom:4px}
+.limit p{margin:0;font-size:15px;color:var(--soft)}
+.limit.hard{border-color:var(--or)}
+.note{font-size:15px;color:var(--soft)}
+.q{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.num{width:44px;height:44px;border:2px solid var(--or);border-radius:8px;display:grid;place-items:center;font:700 19px "Roboto Condensed",sans-serif;color:var(--ordk)}
+.q.done .num{background:var(--or);color:#fff}
+.q h3{font-size:21px;margin-bottom:4px}
+.hint{margin:0 0 10px;color:var(--soft);font-size:15px}
+textarea,.ed{width:100%;font:16px/1.55 Roboto,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus,select:focus,button:focus-visible,.boxes a:focus-visible{outline:3px solid var(--ordk);outline-offset:2px}
+.count{font-size:13px;color:var(--soft);text-align:right;margin-top:4px}
+.opt{font-weight:400;color:var(--soft);font-size:15px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;z-index:2}
+.barin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px Roboto,sans-serif;min-height:44px;padding:0 20px;border-radius:8px;cursor:pointer;border:2px solid var(--or)}
+.primary{background:var(--or);color:#fff}
+.primary:hover{background:#d95a14;border-color:#d95a14}
+.ghost{background:transparent;color:var(--ordk)}
+.ghost:hover{background:var(--panel)}
+.small{min-height:36px;padding:0 12px;font-size:14px}
+#status{font-size:15px;color:var(--soft);margin:0}
+#status.err{color:#c62828}
+#status.good{color:var(--ok)}
+.lead{font-size:17px;margin-bottom:6px}
+.lead p{margin:0 0 12px}
+body.editing{background:var(--edit)}
+.editing .ed{background:var(--bg);margin-bottom:8px}
+.editing header .ed{background:#fff;color:#1b1916;border:0}
+.editing h1 .ed{font:700 clamp(26px,4vw,40px)/1.15 "Roboto Condensed",sans-serif}
+.editing h2 .ed{font:700 26px "Roboto Condensed",sans-serif}
+.editing h3 .ed{font:700 18px "Roboto Condensed",sans-serif}
+.editing textarea.ed{min-height:90px}
+.edrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;color:var(--soft)}
+.edrow label{display:flex;gap:6px;align-items:center;min-height:36px}
+.banner{background:var(--ink);color:var(--bg);padding:10px 0;font-size:15px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:minmax(0,1fr);gap:8px}.btns{width:100%}.btns button{flex:1}}
+</style>
+</head>
+<body>
+<div id="app"><p class="wrap" style="padding:40px 16px">Loading the brief...</p></div>
+<script id="content" type="application/json">{"title":"How do we move to individual damage accountability for Mover IQ?","lede":"At least one write-up per branch. Due","due":"12/16","why":{"h":"Why I'm asking you","body":"Historically I have worked on these projects in the shadows and made big decisions that have impacted the way you or your movers work. Sometimes it has worked out and sometimes it has not or caused a rollout to have more road bumps than it needed. I am working to make sure that going forward I try to include the managers at the branch level in the decision making process that will help form the final product so you are bought into the idea and so you can flex your genius as managers and get credit for your share of the work since we have a ton of really smart managers on our team capable of solving some pretty complex issues. \n\nSo with that, every manager in the company is getting this same project, and I would love to see every manager complete it, but that is not a requirement. If you're not interested in shaping this project I totally get it and will not force your input. However, I do require that at least one person per branch provides input so every branch gets a voice as this change will impact every single mover in the company. \n\nSo what's the project?\n\nAt QGR we mentioned that we were working on moving to a performance management system called Mover IQ. It is largely a project Anne is in charge of but as Operations damages fall to me to figure out. Mover IQ is going to be a performance management score that each mover will have that grades their entire role at once. Instead of each performance based metric being siloed into different games scores, PL items, etc that are all coached (or not coached) independently, Mover IQ will assign point values to each metric or PL item and performance will chip away at the total score. For example if a mover starts with a 100 Mover IQ score at hire, a callout might hit their score for 10 points, a late might hit for 5 each time (These are example numbers and the real number may vary). As a manager this will show you how each mover stacks up as a whole, you will see your top performers that are in the 90-100 range and your low performers that have had a ton of points removed making it easy to coach and get C players off the team quickly. Why this matters is because damages are going to be one of the things that pull points, and right now we don't have a fair way to do it.\n\nHere's the problem. Today every damage is shared by everyone on the job. We've gone from branch-wide, to team-wide, to crew-wide, and every step was better than the last but each move came with tradeoffs. But even with our best system to date shared crew damages are easy to hide in. The guy who's careless every day carries the same weight as the guy who wrapped everything right plus a high damager spreads their impact around to everyone else they work with. I'm sure you have all heard complaints from someone on your team that had their bonus impacted by someone else's clear mistake.\n\nI want to move to damages tied to the person who caused them. I haven't quite figured out how to make that work without a ton of other issues, and I need your help cracking this nut. So I'm gonna share the data and the real limits. Then I'm getting out of the way."},"work":{"h":"What you've got to work with","items":[{"h":"The damage data","body":"You already have real damage data for every branch and every mover, for any date range. Use it. Test your ideas against real damages from the last few months and tell me what it would have done.\n\nUse the All Damages board on Monday, damage reporting, discounts on the job spreadsheet etc."}]},"limits":{"h":"The real limits","note":"Everything not on that list is open. Argue it.","items":[{"h":"No pay deductions","body":"The quarterly bonus is the only place damages touch money. That's a legal line, we can not do damage deductions for movers and can not demote or impact normal pay.","hard":true},{"h":"One damage is never fireable without previous warnings","body":"Gross misconduct (theft, willful destruction, working under the influence) are all fireable offenses but damaging an item even negligently is not something we can just terminate a mover for without previous warnings in place.","hard":true},{"h":"Per hour runs on Rippling","body":"If you choose to measure damages per hour as the way to measure damages (our current approach) hours come from Rippling clock hours. If you choose to use # of damages or overall cost as the metrics to track hours likely don't matter.","hard":false},{"h":"Bonus budget is open","body":"If your idea changes how the damage bonus pays out, tell me how and what it costs.","hard":false},{"h":"Mover IQ isn't public","body":"Movers will be able to see their own score and what hit it. Managers see their entire team. But movers will not be able to see other movers IQ scores","hard":false}]},"form":{"h":"Your solution","note":"You don't need to answer all questions but if you can that will make our solution that much better. When you're done, export the PDF and send it to me."},"closing":"Don't write what you think I want to hear. I'm not telling you where I lean on purpose. If your idea won't work, I'll tell you exactly why. If it will, it goes into the final proposal with your name on it.","qs":[{"id":"q1","t":"Your rule, start to finish","h":"In a few sentences, how does your system work? Someone should be able to read just this and get it.","opt":false},{"id":"q2","t":"How do we tie a damage to one person on a crew?","h":"Who decides, how, and when? What happens when nobody owns it?","opt":false},{"id":"q3","t":"If one mover says \"that was me,\" does the rest of the crew still take a hit?","h":"Or only him? Why?","opt":false},{"id":"q4","t":"How do we keep it fair so the honest guys aren't the only ones losing points?","h":"What stops a crew from pinning it on the new guy, or the guy who already gave notice?","opt":false},{"id":"q5","t":"How many points come off the Mover IQ (assuming total IQ is 100) per damage?","h":"Should it change for mover reported vs customer reported, negligent vs accident, dollar amount, or repeat damages?","opt":false},{"id":"q6","t":"Do we measure performance using # of damages, damage dollars per hour, damage cost, or a mix?","h":"Make the case.","opt":false},{"id":"qmxi565po","t":"Do we use move date or resolution date for damages and mover IQ impact?","h":"Move date keeps the impact close to when it happened and stops a damage from last quarter from hitting this quarter's bonus, but costs may change once the damage is actually resolved.","opt":false},{"id":"q7","t":"How long does a damage stay on a mover's score?","h":"A quarter, 6 months, a year? Different by damage type?","opt":false},{"id":"q8","t":"How should customer-reported damages hit the score?","h":"They show up days or weeks after the move. How much harder than a damage the crew caught themselves and reported?","opt":false},{"id":"q9","t":"Multi-truck jobs, split crews, guys swapped mid-day","h":"How does your rule handle them?","opt":false},{"id":"q10","t":"What triggers the point deduction, and who enters it?","h":"What keeps it from getting missed? Be honest about how consistently we handle accountability today.","opt":false},{"id":"q11","t":"How would a mover game your system?","h":"And how do you stop it?","opt":false},{"id":"q12","t":"How do you roll this out to your movers?","h":"So it lands as accountability and not a witch hunt.","opt":false},{"id":"q13","t":"Anything else","h":"Ideas, concerns, what you tested against the damage data, or anything I didn't ask.","opt":true}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script id="code">
+{
+const C=JSON.parse(document.getElementById("content").textContent);
+const KEY="moveriq-damages-v1";
+const OLD_IDS=["q1","q2","q3","q4","q5","q6","q7","q8","q9","q10","q11","q12","q13"];
+const BRANCHES=["Dallas","Fort Worth","McKinney","Garland","Tampa","North Austin","South Austin","Leander","San Antonio","Houston"];
+const ROLES=["Branch Manager","Operations Manager","Field Manager"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const paras=t=>String(t||"").split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("");
+let state={name:"",branch:"",role:"",a:{}};
+let editing=false,draft=null;
+
+/* field: input in edit mode, text in view mode */
+function F(path,val,multi){
+ if(!editing)return multi?paras(val):esc(val);
+ return multi?`<textarea class="ed" data-p="${path}" rows="${Math.min(12,Math.max(3,Math.ceil(String(val).length/90)))}">${esc(val)}</textarea>`:`<input class="ed" data-p="${path}" value="${esc(val)}">`;
+}
+function numbers(qs){let n=0;return qs.map(q=>q.opt?"+":String(++n))}
+
+function render(){
+ const d=editing?draft:C;const nums=numbers(d.qs);
+ const opts=(list,v)=>`<option value="">Pick one</option>`+list.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("");
+ const req=d.qs.filter(q=>!q.opt).length;
+ const ban=editing?`<div class="banner"><div class="wrap">Editing the page. Separate paragraphs with a blank line. Save publishes it for everyone who has the link.</div></div>`:"";
+ const header=`<header><div class="wrap"><div class="top"><div><h1>${F("title",d.title)}</h1><p class="due">${editing?F("lede",d.lede)+F("due",d.due):`${esc(d.lede)} <b>${esc(d.due)}</b>.`}</p></div>
+  <div class="rail" aria-label="Your progress"><p id="railtxt">0 of ${req} answered</p><div class="boxes">${d.qs.map((q,i)=>q.opt?"":`<a href="#a-${esc(q.id)}" id="b-${esc(q.id)}" aria-label="Question ${nums[i]}">${nums[i]}</a>`).join("")}</div></div></div>
+  <div class="who"><label for="f-name">Your name<input id="f-name" autocomplete="name" value="${esc(state.name)}"></label></div></div></header>`;
+ const why=`<section><h2>${F("why.h",d.why.h)}</h2><div class="${editing?"":"prose"}">${F("why.body",d.why.body,true)}</div></section>`;
+ const work=`<section><h2>${F("work.h",d.work.h)}</h2><div class="cols">${d.work.items.map((it,i)=>`<div><h3>${F(`work.items.${i}.h`,it.h)}</h3>${F(`work.items.${i}.body`,it.body,true)}${editing?`<div class="edrow"><button class="ghost small" data-act="del:work.items.${i}">Remove block</button></div>`:""}</div>`).join("")}</div>${editing?`<div class="edrow"><button class="ghost small" data-act="add:work">Add block</button></div>`:""}</section>`;
+ const lim=`<section><h2>${F("limits.h",d.limits.h)}</h2><div class="limits">${d.limits.items.map((it,i)=>`<div class="limit${it.hard?" hard":""}"><h3>${F(`limits.items.${i}.h`,it.h)}</h3>${editing?F(`limits.items.${i}.body`,it.body,true):`<p>${esc(it.body)}</p>`}${editing?`<div class="edrow"><label><input type="checkbox" data-p="limits.items.${i}.hard"${it.hard?" checked":""}> Hard line (orange)</label><button class="ghost small" data-act="del:limits.items.${i}">Remove</button></div>`:""}</div>`).join("")}</div>${editing?`<div class="edrow" style="margin-top:12px"><button class="ghost small" data-act="add:limits">Add limit</button></div>`:""}<p class="note">${F("limits.note",d.limits.note)}</p></section>`;
+ const qs=`<section id="form"><h2>${F("form.h",d.form.h)}</h2><div class="lead">${F("closing",d.closing,true)}</div><p class="note">${F("form.note",d.form.note)}</p>${d.qs.map((q,i)=>`<div class="q" id="q-${esc(q.id)}"><div class="num">${nums[i]}</div><div>${editing?`${F(`qs.${i}.t`,q.t)}${F(`qs.${i}.h`,q.h)}<div class="edrow"><label><input type="checkbox" data-p="qs.${i}.opt"${q.opt?" checked":""}> Optional</label><button class="ghost small" data-act="up:${i}">Move up</button><button class="ghost small" data-act="del:qs.${i}">Remove question</button></div>`:`<h3><label for="a-${esc(q.id)}">${esc(q.t)}${q.opt?' <span class="opt">(optional)</span>':""}</label></h3><p class="hint">${esc(q.h)}</p><textarea id="a-${esc(q.id)}" data-q="${esc(q.id)}" rows="5">${esc(state.a[q.id]||"")}</textarea><div class="count" id="c-${esc(q.id)}"></div>`}</div></div>`).join("")}${editing?`<div class="edrow"><button class="ghost small" data-act="add:qs">Add question</button></div>`:""}</section>`;
+ const btns=editing?`<button class="ghost" data-act="cancel">Cancel</button><button class="primary" data-act="save">Save for everyone</button>`:`${location.hash==="#edit"&&window.claude?`<button class="ghost" data-act="edit">Edit page</button>`:""}<button class="ghost" data-act="copy">Copy answers</button><button class="primary" data-act="pdf">Export PDF</button>`;
+ $("app").innerHTML=ban+header+`<main class="wrap">${why}${work}${lim}${qs}</main><div class="bar"><div class="wrap barin"><p id="status" role="status">${editing?"Not saved yet.":"Nothing exported yet."}</p><div class="btns">${btns}</div></div></div>`;
+ document.body.classList.toggle("editing",editing);
+ paint();
+}
+
+function paint(){
+ if(editing)return;
+ let n=0;
+ C.qs.forEach(q=>{const v=(state.a[q.id]||"").trim();const el=$("q-"+q.id);if(el)el.classList.toggle("done",!!v);const b=$("b-"+q.id);if(b)b.classList.toggle("done",!!v);if(!q.opt&&v)n++;const c=$("c-"+q.id);if(c)c.textContent=v?v.split(/\s+/).length+" words":""});
+ const r=$("railtxt");if(r)r.textContent=n+" of "+C.qs.filter(q=>!q.opt).length+" answered";
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function msg(t,cls){const s=$("status");if(s){s.textContent=t;s.className=cls||""}}
+
+/* edit helpers */
+function setPath(o,path,v){const k=path.split(".");let x=o;for(let i=0;i<k.length-1;i++)x=x[k[i]];x[k[k.length-1]]=v}
+function collect(){document.querySelectorAll("[data-p]").forEach(el=>setPath(draft,el.dataset.p,el.type==="checkbox"?el.checked:el.value))}
+function pageHtml(c){
+ const json=JSON.stringify(c).replace(/</g,"\\u003c");
+ const head=document.head.querySelector("meta[name='claude:search']").outerHTML;
+ return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mover IQ damages challenge</title>\n<meta name="robots" content="noindex, nofollow">\n${head}\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">\n<style id="css">${$("css").textContent}</style>\n</head>\n<body>\n<div id="app"><p class="wrap" style="padding:40px 16px">Loading the brief...</p></div>\n<script id="content" type="application/json">${json}<\/script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>\n<script id="code">${$("code").textContent}<\/script>\n</body>\n</html>\n`;
+}
+async function saveEdits(){
+ collect();
+ draft.qs=draft.qs.filter(q=>q.t.trim());
+ let art=null;try{art=await window.claude?.use?.("artifact")}catch(e){}
+ if(!art){msg("Saving isn't available in this view. Open the page on claude.ai.","err");return}
+ msg("Saving...");
+ try{await art.publish(pageHtml(draft));msg("Saved. Reloading.","good")}
+ catch(e){const c=e&&e.code;msg(c==="conflict"?"Someone saved a newer version. Reloading to it.":c==="not_writer"||c==="not_granted"?"This view can't edit the page. Only the owner can.":c==="rate_limited"?"Too many saves in a row. Wait a minute and try again.":"Save failed. Try again in a moment.","err")}
+}
+
+/* exports */
+function missing(){
+ const m=[];if(!state.name.trim())m.push("your name");
+ if(!C.qs.some(x=>(state.a[x.id]||"").trim()))m.push("at least one answer");
+ return m;
+}
+function label(q,i,nums){return q.opt?q.t:nums[i]+". "+q.t}
+function asText(){
+ const nums=numbers(C.qs);
+ return `MOVER IQ DAMAGES: MANAGER SOLUTION\n${state.name}\n`+C.qs.map((q,i)=>`\n${label(q,i,nums)}\n${(state.a[q.id]||"").trim()||"(no answer)"}\n`).join("");
+}
+function buildPdf(){
+ const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"pt",format:"letter"});const nums=numbers(C.qs);
+ const PW=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),M=54,W=PW-M*2;let y=0;
+ const need=h=>{if(y+h>H-M){d.addPage();y=M}};
+ d.setFillColor(242,107,33);d.rect(0,0,PW,96,"F");
+ d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(20);d.text("Mover IQ Damages: Manager Solution",M,46);
+ const now=new Date();d.setFont("helvetica","normal");d.setFontSize(12);
+ d.text(`${state.name}  |  Submitted ${now.getMonth()+1}/${now.getDate()}/${now.getFullYear()}`,M,72);
+ d.setTextColor(27,25,22);y=130;
+ C.qs.forEach((q,i)=>{
+  d.setFont("helvetica","bold");d.setFontSize(13);const tl=d.splitTextToSize(label(q,i,nums),W);need(tl.length*17+20);d.text(tl,M,y);y+=tl.length*17+2;
+  d.setFont("helvetica","normal");d.setFontSize(11);d.splitTextToSize((state.a[q.id]||"").trim()||"(no answer)",W).forEach(line=>{need(15);d.text(line,M,y);y+=15});y+=16;
+ });
+ const pages=d.getNumberOfPages();
+ for(let p=1;p<=pages;p++){d.setPage(p);d.setFontSize(9);d.setTextColor(120,114,108);d.text(`${state.name} | page ${p} of ${pages}`,M,H-28)}
+ return d.output("blob");
+}
+async function exportPdf(){
+ const m=missing();if(m.length){msg("Still missing: "+m.join("; ")+".","err");return}
+ if(!window.jspdf){msg("The PDF tool didn't load. Use Copy answers and paste them to me.","err");return}
+ const fname="Mover IQ Damages - "+state.name.trim().replace(/[^\w .-]/g,"")+".pdf";
+ if(!window.claude){
+  try{const url=URL.createObjectURL(buildPdf());const a=document.createElement("a");a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);msg("PDF downloaded. Send it to Mike on Slack or email.","good")}
+  catch(e){msg("Couldn't build the PDF. Use Copy answers and paste them to Mike.","err")}
+  return}
+ let dl=null;try{dl=await window.claude.use("downloads")}catch(e){}
+ if(!dl){msg("Downloads aren't available in this view. Use Copy answers and paste them to me.","err");return}
+ try{const r=await dl.save({filename:fname,data:buildPdf()});msg(r.status==="delivered"?"Sent.":"PDF saved. Send it to Mike.","good")}
+ catch(e){const c=e&&e.code;msg(c==="declined"?"Save was cancelled.":c==="rate_limited"?"A save is already open. Try again in a moment.":"Couldn't save the PDF here. Use Copy answers and paste them to me.","err")}
+}
+
+/* events */
+$("app").addEventListener("input",e=>{
+ const t=e.target;if(editing)return;
+ if(t.dataset.q){state.a[t.dataset.q]=t.value;persist();paint()}
+ else if(t.id==="f-name"){state.name=t.value;persist()}
+ else if(t.id==="f-branch"){state.branch=t.value;persist()}
+ else if(t.id==="f-role"){state.role=t.value;persist()}
+});
+$("app").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const [act,arg]=b.dataset.act.split(":");
+ if(act==="pdf")return exportPdf();
+ if(act==="copy"){try{await navigator.clipboard.writeText(asText());msg("Answers copied.","good")}catch(err){msg("Copy was blocked by this browser.","err")}return}
+ if(act==="edit"){draft=JSON.parse(JSON.stringify(C));editing=true;render();return}
+ if(act==="cancel"){editing=false;draft=null;render();return}
+ if(act==="save")return saveEdits();
+ collect();
+ if(act==="add"){if(arg==="work")draft.work.items.push({h:"New block",body:""});if(arg==="limits")draft.limits.items.push({h:"New limit",body:"",hard:false});
+  if(arg==="qs"){const q={id:"q"+Date.now().toString(36),t:"New question",h:"",opt:false};const last=draft.qs.length-1;if(last>=0&&draft.qs[last].opt)draft.qs.splice(last,0,q);else draft.qs.push(q)}}
+ if(act==="del"){const k=arg.split(".");const idx=+k.pop();let x=draft;k.forEach(p=>x=x[p]);x.splice(idx,1)}
+ if(act==="up"){const i=+arg;if(i>0)[draft.qs[i-1],draft.qs[i]]=[draft.qs[i],draft.qs[i-1]]}
+ render();
+});
+window.addEventListener("hashchange",()=>{if(!editing)render()});
+
+function start(init){
+ let saved=init&&init.a?init:null;
+ if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+ if(saved){state.name=saved.name||"";state.branch=saved.branch||"";state.role=saved.role||"";
+  if(Array.isArray(saved.a))saved.a.forEach((v,i)=>{if(OLD_IDS[i])state.a[OLD_IDS[i]]=v||""});
+  else if(saved.a&&typeof saved.a==="object")state.a={...saved.a}}
+ render();
+}
+window.claude?.hot?.snapshot?.(()=>state);
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
